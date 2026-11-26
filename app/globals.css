@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap');
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    line-height: 1.5;
+  }
+
+  /* Thin scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+}
+
+@layer components {
+  /* Consistent table styles */
+  .data-table { @apply w-full text-sm; }
+  .data-table th { @apply text-left py-3 px-4 text-2xs font-semibold text-text-tertiary uppercase tracking-wider border-b border-surface-border bg-surface-subtle; }
+  .data-table td { @apply py-3 px-4 border-b border-surface-divider text-text-secondary; }
+  .data-table tr:last-child td { @apply border-0; }
+  .data-table tr:hover td { @apply bg-surface-subtle; }
+
+  /* Section label */
+  .section-label { @apply text-2xs font-semibold text-text-tertiary uppercase tracking-widest; }
+
+  /* Panel */
+  .panel { @apply bg-surface rounded-lg border border-surface-border shadow-card; }
+}
