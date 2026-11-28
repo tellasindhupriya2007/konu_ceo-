@@ -2,10 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap');
-
 @layer base {
-  *, *::before, *::after { box-sizing: border-box; }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 
   html {
     -webkit-font-smoothing: antialiased;
@@ -14,13 +14,11 @@
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #F8FAFC;
     color: #0F172A;
     line-height: 1.5;
   }
 
-  /* Thin scrollbar */
   ::-webkit-scrollbar { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
@@ -28,16 +26,31 @@
 }
 
 @layer components {
-  /* Consistent table styles */
-  .data-table { @apply w-full text-sm; }
-  .data-table th { @apply text-left py-3 px-4 text-2xs font-semibold text-text-tertiary uppercase tracking-wider border-b border-surface-border bg-surface-subtle; }
-  .data-table td { @apply py-3 px-4 border-b border-surface-divider text-text-secondary; }
-  .data-table tr:last-child td { @apply border-0; }
-  .data-table tr:hover td { @apply bg-surface-subtle; }
+  .data-table {
+    @apply w-full text-sm border-collapse;
+  }
+  .data-table th {
+    @apply text-left py-3 px-4 text-xs font-bold text-text-secondary uppercase tracking-wide border-b border-surface-border bg-surface-muted/70 whitespace-nowrap;
+  }
+  .data-table td {
+    @apply py-3.5 px-4 border-b border-surface-divider text-sm text-text-primary align-middle;
+    font-variant-numeric: tabular-nums;
+  }
+  .data-table tr:last-child td {
+    @apply border-0;
+  }
+  .data-table tbody tr {
+    @apply transition-colors duration-150;
+  }
+  .data-table tbody tr:hover td {
+    @apply bg-surface-subtle/70;
+  }
 
-  /* Section label */
-  .section-label { @apply text-2xs font-semibold text-text-tertiary uppercase tracking-widest; }
+  .section-label {
+    @apply text-2xs font-semibold text-text-tertiary uppercase tracking-wider;
+  }
 
-  /* Panel */
-  .panel { @apply bg-surface rounded-lg border border-surface-border shadow-card; }
+  .panel {
+    @apply bg-surface rounded-xl border border-surface-border shadow-card;
+  }
 }

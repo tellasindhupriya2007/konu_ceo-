@@ -14,18 +14,17 @@ export default function Panel({ children, className, title, subtitle, action, no
     <div className={cn("panel", className)}>
       {(title || action) && (
         <div className={cn(
-          "flex items-start justify-between gap-3",
-          noPadding ? "px-4 pt-4 pb-3" : "px-4 pt-4 pb-0",
-          subtitle ? "mb-0.5" : "mb-3",
+          "flex items-start justify-between gap-4",
+          noPadding ? "px-5 pt-5 pb-3.5 border-b border-surface-divider" : "px-5 pt-5 pb-0",
         )}>
-          <div>
-            {title && <h3 className="text-sm font-semibold text-text-primary">{title}</h3>}
-            {subtitle && <p className="text-xs text-text-tertiary mt-0.5">{subtitle}</p>}
+          <div className="min-w-0">
+            {title && <h3 className="text-base font-semibold text-text-primary tracking-tight">{title}</h3>}
+            {subtitle && <p className="text-xs sm:text-sm text-text-secondary mt-0.5">{subtitle}</p>}
           </div>
           {action && <div className="flex-shrink-0">{action}</div>}
         </div>
       )}
-      <div className={noPadding ? "" : cn("px-4 pb-4", title ? "pt-3" : "pt-4")}>
+      <div className={noPadding ? "" : cn("px-5 pb-5", title ? "pt-4" : "pt-5")}>
         {children}
       </div>
     </div>

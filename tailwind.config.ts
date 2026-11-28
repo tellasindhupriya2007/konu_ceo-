@@ -9,52 +9,48 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand
         brand: {
-          DEFAULT: "#0F1C3F",   // deep navy — primary text, sidebar
-          mid:    "#1E3A5F",   // slightly lighter navy
-          soft:   "#2D5282",   // used for active states
+          DEFAULT: "#0F172A",   // refined deep slate — sidebar & primary controls
+          mid:     "#1E293B",   // hover slate
+          soft:    "#334155",
         },
         accent: {
-          DEFAULT: "#0369A1",  // professional blue — links, highlights
-          light:   "#E0F2FE",  // blue tint backgrounds
+          DEFAULT: "#0369A1",   // calm executive cobalt
+          light:   "#F0F9FF",   // subtle sky tint
         },
-        // Surfaces
         surface: {
           DEFAULT: "#FFFFFF",
-          subtle:  "#F8FAFC",  // page background
-          muted:   "#F1F5F9",  // section backgrounds, table rows
-          border:  "#E2E8F0",  // all borders
-          divider: "#F1F5F9",  // internal dividers
+          subtle:  "#F8FAFC",   // calm workspace canvas
+          muted:   "#F1F5F9",   // subtle fills & track backgrounds
+          border:  "#E2E8F0",   // crisp 1px hairline borders
+          divider: "#F1F5F9",   // light internal separators
         },
-        // Text
         text: {
-          primary:   "#0F172A",
-          secondary: "#475569",
-          tertiary:  "#94A3B8",
-          disabled:  "#CBD5E1",
+          primary:   "#090F1C",
+          secondary: "#1E293B",
+          tertiary:  "#334155",
+          disabled:  "#94A3B8",
         },
-        // RAG — only used for status indicators
         rag: {
-          green:    "#15803D",
-          greenBg:  "#F0FDF4",
-          greenBdr: "#BBF7D0",
-          amber:    "#B45309",
-          amberBg:  "#FFFBEB",
-          amberBdr: "#FDE68A",
-          red:      "#B91C1C",
-          redBg:    "#FFF1F2",
-          redBdr:   "#FECDD3",
-          neutral:  "#64748B",
-          neutralBg:"#F8FAFC",
+          green:     "#15803D",
+          greenBg:   "#F0FDF4",
+          greenBdr:  "#BBF7D0",
+          amber:     "#B45309",
+          amberBg:   "#FFFBEB",
+          amberBdr:  "#FDE68A",
+          red:       "#B91C1C",
+          redBg:     "#FFF1F2",
+          redBdr:    "#FECDD3",
+          neutral:   "#475569",
+          neutralBg: "#F8FAFC",
         },
       },
       fontFamily: {
-        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
-        mono: ["JetBrains Mono", "Menlo", "monospace"],
+        sans: ["var(--font-sans)", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        mono: ["var(--font-mono)", "Menlo", "monospace"],
       },
       fontSize: {
-        "2xs": ["0.625rem", { lineHeight: "0.875rem" }],  // 10px
+        "2xs": ["0.75rem", { lineHeight: "1.15rem" }], // 12px minimum readable metadata
       },
       spacing: {
         "18": "4.5rem",
@@ -67,17 +63,17 @@ const config: Config = {
         "xl": "1rem",
       },
       boxShadow: {
-        "card":  "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        "panel": "0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.04)",
-        "float": "0 4px 16px 0 rgb(0 0 0 / 0.08), 0 1px 4px 0 rgb(0 0 0 / 0.04)",
+        "card":  "0 1px 2px 0 rgb(15 23 42 / 0.03)",
+        "panel": "0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04)",
+        "float": "0 10px 25px -5px rgb(15 23 42 / 0.08), 0 4px 10px -4px rgb(15 23 42 / 0.04)",
       },
       keyframes: {
-        "fade-in": { from: { opacity: "0", transform: "translateY(4px)" }, to: { opacity: "1", transform: "translateY(0)" } },
-        "slide-in": { from: { opacity: "0", transform: "translateX(-8px)" }, to: { opacity: "1", transform: "translateX(0)" } },
+        "fade-in": { from: { opacity: "0", transform: "translateY(3px)" }, to: { opacity: "1", transform: "translateY(0)" } },
+        "slide-in": { from: { opacity: "0", transform: "translateX(-6px)" }, to: { opacity: "1", transform: "translateX(0)" } },
       },
       animation: {
         "fade-in":  "fade-in 0.15s ease-out",
-        "slide-in": "slide-in 0.2s ease-out",
+        "slide-in": "slide-in 0.18s ease-out",
       },
     },
   },

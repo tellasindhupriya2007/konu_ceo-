@@ -14,8 +14,7 @@ export default function PipelineAgeingChart({ data }: Props) {
         <XAxis type="number" tick={{ fontSize: 10, fill: "#94A3B8" }} tickLine={false} axisLine={false} />
         <YAxis type="category" dataKey="label" tick={{ fontSize: 10, fill: "#64748B" }} tickLine={false} axisLine={false} width={72} />
         <Tooltip
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          formatter={(v: number, _: string, item: any) => [
+          formatter={(v: number, _: string, item: { payload?: { amount?: number } }) => [
             `${v} deals · ${formatINR(item?.payload?.amount ?? 0, true)}`,
             "Open Deals",
           ]}

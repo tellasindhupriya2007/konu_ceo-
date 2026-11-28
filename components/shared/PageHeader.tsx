@@ -9,14 +9,14 @@ interface Props {
 
 export default function PageHeader({ title, subtitle, actions, className }: Props) {
   return (
-    <div className={cn("flex items-start justify-between gap-4 mb-6", className)}>
+    <div className={cn("flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7", className)}>
       <div>
-        <h1 className="text-lg font-semibold text-text-primary tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-bold text-text-primary tracking-tight">{title}</h1>
         {subtitle && (
-          <p className="text-sm text-text-tertiary mt-0.5">{subtitle}</p>
+          <p className="text-sm text-text-secondary mt-1">{subtitle}</p>
         )}
       </div>
-      {actions && <div className="flex items-center gap-2 flex-shrink-0">{actions}</div>}
+      {actions && <div className="flex items-center gap-2.5 flex-shrink-0 flex-wrap">{actions}</div>}
     </div>
   );
 }

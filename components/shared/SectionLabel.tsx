@@ -4,13 +4,17 @@ interface Props {
   children: React.ReactNode;
   className?: string;
   description?: string;
+  action?: React.ReactNode;
 }
 
-export default function SectionLabel({ children, className, description }: Props) {
+export default function SectionLabel({ children, className, description, action }: Props) {
   return (
-    <div className={cn("mb-3", className)}>
-      <p className="section-label">{children}</p>
-      {description && <p className="text-xs text-text-tertiary mt-0.5">{description}</p>}
+    <div className={cn("flex items-end justify-between gap-4 mb-3.5", className)}>
+      <div>
+        <h2 className="text-base font-semibold text-text-primary tracking-tight">{children}</h2>
+        {description && <p className="text-xs sm:text-sm text-text-secondary mt-0.5">{description}</p>}
+      </div>
+      {action && <div className="flex-shrink-0">{action}</div>}
     </div>
   );
 }

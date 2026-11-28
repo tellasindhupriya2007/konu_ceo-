@@ -13,8 +13,7 @@ export default function LossReasonsChart({ data }: Props) {
         <XAxis type="number" tick={{ fontSize: 10, fill: "#94A3B8" }} tickLine={false} axisLine={false} />
         <YAxis type="category" dataKey="reason" tick={{ fontSize: 10, fill: "#64748B" }} tickLine={false} axisLine={false} width={120} />
         <Tooltip
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          formatter={(v: number, _: string, item: any) => [
+          formatter={(v: number, _: string, item: { payload?: { value?: number; reason?: string } }) => [
             `${v} deals · ${formatINR(item?.payload?.value ?? 0, true)}`,
             item?.payload?.reason ?? "",
           ]}

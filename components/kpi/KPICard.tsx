@@ -1,30 +1,31 @@
 "use client";
 import { useState } from "react";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
-import { cn, formatNumber, calcChangePercent, formatRelativeTime } from "@/lib/utils";
+import { cn, formatNumber, calcChangePercent } from "@/lib/utils";
 import { getDefinition } from "@/lib/kpi/definitions";
 import RAGBadge from "./RAGBadge";
 import DiagnosticLabel from "@/components/shared/DiagnosticLabel";
 import NoDataState from "@/components/shared/NoDataState";
 import KPIDefinitionModal from "./KPIDefinitionModal";
-import type { RAGStatus } from "@/types";
+import type { KPIValue, RAGStatus } from "@/types";
 import { LineChart, Line, ResponsiveContainer } from "recharts";
 
 interface Props {
   parameterId: string;
   value: number | null;
   previousValue?: number | null;
+  kpiData?: KPIValue;
   trend?: Array<{ date: string; value: number }>;
   ragStatus: RAGStatus;
   asOf: string | null;
   isMockData?: boolean;
   className?: string;
-  size?: "sm" | "md";   // sm = secondary, md = primary
+  size?: "sm" | "md";
 }
 
 export default function KPICard({
-  parameterId, value, previousValue, trend,
-  ragStatus, asOf, className, size = "md",
+  parameterId, value, previousValue, kpiData, trend,
+  ragStatus, isMockData, className, size = "md",
 }: Props) {
   const [showDef, setShowDef] = useState(false);
   const def = getDefinition(parameterId);
@@ -46,78 +47,91 @@ export default function KPICard({
     <>
       <button
         className={cn(
-          "panel text-left w-full group transition-shadow hover:shadow-panel focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
-          size === "md" ? "p-4" : "p-3.5",
+          "panel text-left w-full group transition-all duration-150 hover:border-slate-300 hover:shadow-panel focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 flex flex-col justify-between",
+          size === "md" ? "p-5" : "p-4",
           className,
         )}
         onClick={() => setShowDef(true)}
-        title="Click for definition and source"
+        title="View formula, breakdown, records & CEO notes"
       >
-        {/* Top row: label + RAG */}
-        <div className="flex items-start justify-between gap-2 mb-3">
-          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-            <span className="text-xs font-medium text-text-secondary leading-tight">
+        {/* Top: Metric Label + Status */}
+        <div className="flex items-start justify-between gap-3 w-full">
+          <div className="min-w-0">
+            <span className="text-sm font-semibold text-text-primary leading-snug block">
               {def.label}
+              {def.isDiagnostic && (
+                <span className="ml-1.5 font-normal">
+                  <DiagnosticLabel />
+                </span>
+              )}
             </span>
-            {def.isDiagnostic && <DiagnosticLabel />}
           </div>
-          <RAGBadge status={ragStatus} className="flex-shrink-0 mt-px" />
+          <RAGBadge status={ragStatus} className="flex-shrink-0 mt-0.5" />
         </div>
 
-        {/* Value */}
+        {/* Middle: Hero Number + Sparkline */}
         {value == null ? (
           <NoDataState size="sm" />
         ) : (
-          <div className="flex items-end justify-between gap-2">
-            <div>
+          <div className={cn("flex items-end justify-between gap-3 w-full", size === "md" ? "mt-4" : "mt-3")}>
+            <div className="min-w-0">
               <div className={cn(
-                "font-semibold text-text-primary leading-none tracking-tight",
-                size === "md" ? "text-2xl" : "text-xl",
+                "font-bold text-text-primary leading-none tracking-tight tabular-nums",
+                size === "md" ? "text-[28px]" : "text-2xl",
               )}>
                 {formatNumber(value, def.unit)}
               </div>
 
-              {change != null && (
-                <div className={cn(
-                  "flex items-center gap-0.5 mt-1.5 text-xs",
-                  isGoodChange === true  ? "text-rag-green" :
-                  isGoodChange === false ? "text-rag-red"   : "text-text-tertiary",
-                )}>
-                  {change > 0.5  ? <TrendingUp   className="w-3 h-3" /> :
-                   change < -0.5 ? <TrendingDown  className="w-3 h-3" /> :
-                                   <Minus         className="w-3 h-3" />}
-                  <span>
+              <div className="flex items-center gap-2 mt-2 text-xs">
+                {change != null ? (
+                  <span className={cn(
+                    "inline-flex items-center gap-1 font-medium tabular-nums",
+                    isGoodChange === true  ? "text-rag-green" :
+                    isGoodChange === false ? "text-rag-red"   : "text-text-tertiary",
+                  )}>
+                    {change > 0.5  ? <TrendingUp   className="w-3.5 h-3.5" /> :
+                     change < -0.5 ? <TrendingDown className="w-3.5 h-3.5" /> :
+                                     <Minus        className="w-3.5 h-3.5" />}
                     {change >= 0 ? "+" : ""}{change.toFixed(1)}%
-                    <span className="text-text-tertiary font-normal ml-1">vs prev</span>
                   </span>
-                </div>
-              )}
+                ) : (
+                  <span className="text-text-tertiary">—</span>
+                )}
+                <span className="text-text-tertiary font-normal">vs prior period</span>
+                <span className="ml-1 font-mono text-[10px] text-text-tertiary/70 opacity-0 group-hover:opacity-100 transition-opacity">
+                  {def.id}
+                  {isMockData === false ? " · Live" : ""}
+                </span>
+              </div>
             </div>
 
-            {trend && trend.length > 0 && (
-              <div className="w-16 h-9 flex-shrink-0 opacity-70">
+            {trend && trend.length > 0 && size === "md" && (
+              <div className="w-16 h-9 flex-shrink-0 opacity-75 group-hover:opacity-100 transition-opacity">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={trend}>
-                    <Line type="monotone" dataKey="value" stroke={sparkColor}
-                      strokeWidth={1.5} dot={false} />
+                    <Line
+                      type="monotone"
+                      dataKey="value"
+                      stroke={sparkColor}
+                      strokeWidth={1.75}
+                      dot={false}
+                      isAnimationActive={false}
+                    />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
             )}
           </div>
         )}
-
-        {/* Footer */}
-        <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-surface-divider">
-          <span className="text-2xs text-text-tertiary font-mono">{def.id}</span>
-          <span className="text-2xs text-text-tertiary">
-            {asOf ? formatRelativeTime(asOf) : "unknown"}
-          </span>
-        </div>
       </button>
 
       {showDef && (
-        <KPIDefinitionModal definition={def} ragStatus={ragStatus} onClose={() => setShowDef(false)} />
+        <KPIDefinitionModal
+          definition={def}
+          ragStatus={ragStatus}
+          kpiData={kpiData}
+          onClose={() => setShowDef(false)}
+        />
       )}
     </>
   );
